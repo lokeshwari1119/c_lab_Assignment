@@ -1,59 +1,48 @@
 #include <stdio.h>
-#include <stdlib.h>
-
-struct Complex
-{
-    float real;
-    float imag;
-};
 
 int main()
 {
-    struct Complex *c1, *c2;
+    FILE *fp;
+    int n, num, i;
+    long long product = 1;
 
-    c1 = (struct Complex *)malloc(sizeof(struct Complex));
-    c2 = (struct Complex *)malloc(sizeof(struct Complex));
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
 
-    if(c1 == NULL || c2 == NULL)
+    fp = fopen("sequence.txt", "w");
+
+    if(fp == NULL)
     {
-        printf("Memory allocation failed");
+        printf("File cannot be created");
         return 1;
     }
 
-    printf("Enter first complex number (real imaginary): ");
-    scanf("%f %f", &c1->real, &c1->imag);
+    printf("Enter the numbers: ");
 
-    printf("Enter second complex number (real imaginary): ");
-    scanf("%f %f", &c2->real, &c2->imag);
-
-    printf("\nAddition = %.2f + %.2fi",
-           c1->real + c2->real,
-           c1->imag + c2->imag);
-
-    printf("\nSubtraction = %.2f + %.2fi",
-           c1->real - c2->real,
-           c1->imag - c2->imag);
-
-    printf("\nMultiplication = %.2f + %.2fi",
-           c1->real * c2->real - c1->imag * c2->imag,
-           c1->real * c2->imag + c1->imag * c2->real);
-
-    float denominator = c2->real * c2->real +
-                        c2->imag * c2->imag;
-
-    if(denominator != 0)
+    for(i = 0; i < n; i++)
     {
-        printf("\nDivision = %.2f + %.2fi",
-          (c1->real * c2->real + c1->imag * c2->imag) / denominator,
-          (c1->imag * c2->real - c1->real * c2->imag) / denominator);
-    }
-    else
-    {
-        printf("\nDivision is not possible");
+        scanf("%d", &num);
+        fprintf(fp, "%d ", num);
     }
 
-    free(c1);
-    free(c2);
+    fclose(fp);
+
+    fp = fopen("sequence.txt", "r");
+
+    if(fp == NULL)
+    {
+        printf("File cannot be opened");
+        return 1;
+    }
+
+    while(fscanf(fp, "%d", &num) == 1)
+    {
+        product = product * num;
+    }
+
+    fclose(fp);
+
+    printf("Product of numbers = %lld", product);
 
     return 0;
-}Q
+}
